@@ -2,13 +2,13 @@ package uk.ac.westminster.products_api;
 
 /**
  * Week 1 starter class.
- *
+ * <p>
  * Already provided:
- *   - a private "name" field
- *   - a no-argument constructor (required by Jackson later in the module)
- *   - a full constructor
- *   - a getter and setter for "name"
- *
+ * - a private "name" field
+ * - a no-argument constructor (required by Jackson later in the module)
+ * - a full constructor
+ * - a getter and setter for "name"
+ * <p>
  * TODO (Lab Activity 3):
  *   Add a new private String field called "email", following the
  *   JavaBean convention: provide a getter called getEmail().
@@ -21,22 +21,29 @@ public class Person {
     public Person() {
     }
 
-    public Person(String name) {
+    public Person(String name, String email) {
+
         this.name = name;
+        this.email=email;
     }
 
     public String getName() {
+
         return name;
     }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public String getEmail() {
         return email;
     }
 
-    // TODO (Activity 3): add the "email" field and its getter here.
+    public void setName(String name) {
+
+        this.name = name;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+
 
 }
