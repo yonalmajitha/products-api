@@ -9,6 +9,18 @@ public class Product {
 
     }
 
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public Product(long id, String name, double price) {
         this.id = id;
         this.name = name;
@@ -17,7 +29,7 @@ public class Product {
     }
 
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
