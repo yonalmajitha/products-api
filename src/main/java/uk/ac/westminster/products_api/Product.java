@@ -1,7 +1,7 @@
 package uk.ac.westminster.products_api;
 
 public class Product {
-    private long id;
+    private Long id;
     private String name;
     private double price;
 
@@ -9,7 +9,7 @@ public class Product {
 
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

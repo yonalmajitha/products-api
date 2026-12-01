@@ -11,28 +11,38 @@ public class ProductService {
     private List<Product> products = new ArrayList<>();
     private Long nextId = 1L;
 
-    public List<Product> getAllProducts(){
-      return products;
+    public ProductService() {
+        products.add(new DigitalProduct(
+                nextId++, "E book", 32.3, "www.fym.lk", 12.5));
+        products.add(new PhysicalProduct(
+                nextId, "monitor", 250.30, 5.5, "61cm*62cm*32cm"));
+
+
     }
 
-    public Product addProduct(Product product){
+    public List<Product> getAllProducts() {
+        return products;
+    }
+
+    public Product addProduct(Product product) {
         product.setId(nextId++);
         products.add(product);
         return product;
     }
 
-    public Optional<Product> getProductById(Long id){
+    public Optional<Product> getProductById(Long id) {
         return products.stream()
                 .filter(p -> p.getId().equals(id))
                 .findFirst();
 
     }
-    public void deleteProductById(Long id){
+
+    public void deleteProductById(Long id) {
         products.removeIf(p -> p.getId().equals(id));
     }
 
-    public List<Product> findByName(String name){
-        return products.stream().filter(p-> p.getName().contains(name)).toList();
+    public List<Product> findByName(String name) {
+        return products.stream().filter(p -> p.getName().contains(name)).toList();
     }
 
 }
