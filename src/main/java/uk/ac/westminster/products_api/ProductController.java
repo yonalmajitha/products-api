@@ -24,7 +24,7 @@ public class ProductController {
     }
 
     @PostMapping("/products")
-    public Product postProduct(@RequestBody Product product){
+    public Product postProduct(@RequestBody DigitalProduct product){ //this was Product but since Product now abstract
         return productService.addProduct(product);
     }
     @DeleteMapping("/products/{id}")
@@ -35,6 +35,11 @@ public class ProductController {
     public List<Product> search(@RequestParam String name){
         return productService.findByName(name);
     }
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
+    }
+
 }
 
 
